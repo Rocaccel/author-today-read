@@ -98,10 +98,14 @@
 
   /** Перерисовывает все панели книги с данным workId (их обычно одна). */
   function renderAll(workId) {
-    const nodes = document.querySelectorAll(
-      '.atr-controls[data-atr-wid="' + String(workId) + '"]'
-    );
-    nodes.forEach(render);
+    const wid = String(workId);
+    // Селектор — константа без пользовательских данных: панели ищутся
+    // статически ([data-atr-wid]), а совпадение проверяется сравнением
+    // значений dataset (как в dom.js applyHideFilter) — конкатенация
+    // workId в селектор исключена (defense in depth).
+    document.querySelectorAll('.atr-controls[data-atr-wid]').forEach((root) => {
+      if (root.dataset.atrWid === wid) render(root);
+    });
     // v0.2.5: если включён тумблер «Скрыть отмечённые» — обновить скрытие
     // строки этой книги (клик, pull из облака, импорт, GC — везде, где
     // нет полного scan). ATR.dom появляется позже ui.js — доступ через guard.
