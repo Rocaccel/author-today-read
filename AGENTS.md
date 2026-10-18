@@ -614,8 +614,8 @@ ATR.storage.toggle(...) → ATR.ui.renderAll(workId)`. `stopPropagation` обя�
 14. **Миграция**: открыть страницу со старыми данными `atr.v1.marks` → после
     загрузки ключ v1 удалён, `atr.v2.marks` содержит `{m, t}`, отметки читаются.
 15. **Конфиг**: в `.env` заполнен `FIREBASE_DATABASE_URL` → `npm run config`
-    создаёт `extension/background/config.json`; `git status` не показывает
-    `.env` и `config.json` (в .gitignore).
+    создаёт `extension/background/config.json` (только `{databaseURL}` — §8.4);
+    `git status` не показывает `.env` и `config.json` (в .gitignore).
 16. **Options**: «Создать фразу» → чекбокс → вход; статус показывает userId
     (64 hex) и время; фраза замаскирована, «Показать» раскрывает/прячет,
     «Копировать» кладёт её в буфер («Скопировано»); без фразы контент-скрипт
@@ -876,13 +876,17 @@ users/{userId}/devices/{deviceId} → {          // v0.2.6, §8.9 — name+platf
    вставленный целиком JS-блок `const firebaseConfig = {...}` из
    Firebase-консоли (Project settings → SDK setup) — скрипт разбирает оба.
 2. `npm run config` (`scripts/apply-config.js`) → `extension/background/config.json`
-   (JSON-объект `{apiKey, projectId, databaseURL, ...}`).
+   — **JSON-объект `{databaseURL}`: ЕДИНСТВЕННОЕ поле** (код использует только
+   его — REST RTDB не требует `apiKey`, доступ определяют правила БД §8.2;
+   остальные поля Firebase-консоли не сохраняются — принцип минимальных
+   привилегий; вставленный JS-блок консоли парсер тоже разбирает только на
+   `databaseURL`).
 3. Оба файла в `.gitignore`. Свежий клон без конфига — рабочее расширение:
    `loadConfig()` (firebase.js) делает `fetch(chrome.runtime.getURL(...))`,
    файл отсутствует → catch → пустой конфиг, `ready: false`.
    **Формат JSON, не ES-модуль**: динамический `import()` запрещён в SW (§4.1).
-4. Минимум для работы: `FIREBASE_DATABASE_URL` (Realtime Database; готовность
-   вычисляется как `!!config.databaseURL`).
+4. Единственное используемое поле: `FIREBASE_DATABASE_URL` (Realtime Database;
+   готовность вычисляется как `!!config.databaseURL`).
 
 ### 8.5. Options-страница (`chrome://extensions` → «Настройки»)
 
@@ -1224,8 +1228,8 @@ DELETE не выполнялся; DELETE не прошёл → фраза не �
    `git push origin main vX.Y.Z`.
 2. ZIP: содержимое `extension/` **путями через `/`** (собирать через
    .NET `System.IO.Compression` — PowerShell 5.1 даёт `\`) **плюс**
-   `background/config.json` **только с полем `databaseURL`** (остальные
-   поля .env в ассет не класть — они не используются кодом). Каталог
+   `background/config.json` — он уже содержит только `databaseURL` (§8.4);
+   урезание ассета до одного поля в release.ps1 — страховка. Каталог
    `dist/` в .gitignore.
 3. CRX: из временной копии `extension/` (с тем же урезанным `config.json`)
    упаковать подписанный crx:

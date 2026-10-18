@@ -11,10 +11,11 @@
   Что делает (§9):
     1. Preconditions: дерево чистое, main == origin/main, тега ещё нет, есть
        extension.pem и gh CLI (в -BuildOnly — только проверка конфига).
-    2. databaseURL: npm run config (парсер .env — scripts/apply-config.js).
+    2. databaseURL: npm run config (парсер .env — scripts/apply-config.js;
+       config.json содержит ТОЛЬКО databaseURL — AGENTS.md §8.4).
     3. ZIP: содержимое extension/ путями через "/" (.NET CreateEntry, не
        Compress-Archive — тот пишет "\"), плюс background/config.json
-       ТОЛЬКО с полем databaseURL (остальные поля .env в ассет не класть).
+       (урезание ассета до одного поля ниже — страховка, §9).
     4. CRX: копия extension/ во временной папке + тот же trimmed config →
        chromium --pack-extension=… --pack-extension-key=extension.pem →
        dist/author-today-read-X.Y.Z.crx (один ключ = стабильный ID).

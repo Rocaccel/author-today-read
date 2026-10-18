@@ -142,15 +142,19 @@ npm run perf -- --runs=10 # стабильнее медиана
    узел `users/{hash}/devices` целиком в консоли (после синхронизации
    устройства зарегистририруют себя заново уже шифром).
 3. В папке проекта заполните файл **`.env`** (он в `.gitignore`, на GitHub не
-   попадает): минимум `FIREBASE_DATABASE_URL`. Можно вставить и JS-блок
-   `const firebaseConfig = {...}` из консоли целиком — скрипт разберёт.
+   попадает): **только** `FIREBASE_DATABASE_URL` — единственное поле,
+   которое использует код (REST RTDB не требует `apiKey`; остальные поля
+   Firebase-консоли в config.json не попадают — AGENTS.md §8.4). Можно
+   вставить и JS-блок `const firebaseConfig = {...}` из консоли целиком —
+   скрипт вытащит из него только `databaseURL`.
 4. Выполните в терминале:
 
    ```
    npm run config
    ```
 
-   Это создаст `extension/background/config.json` (тоже в `.gitignore`).
+   Это создаст `extension/background/config.json` с единственным полем
+   `databaseURL` (тоже в `.gitignore`).
 5. Перезагрузите расширение в `chrome://extensions` → **Настройки** →
    вход по кодовой фразе (см. README, раздел «Синхронизация»).
 

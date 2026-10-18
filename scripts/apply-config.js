@@ -1,9 +1,14 @@
 /**
  * apply-config.js — читает .env и генерирует extension/background/config.json.
  *
- * Зачем: ключи Firebase должны попасть внутрь расширения (браузер не умеет
- * читать .env), при этом они НЕ должны попадать в git. Решение:
+ * Зачем: адрес базы должен попасть внутрь расширения (браузер не умеет
+ * читать .env), при этом файлы НЕ должны попадать в git. Решение:
  *   .env (gitignore, вы заполняете) → npm run config → config.json (тоже gitignore)
+ *
+ * В config.json записывается ТОЛЬКО поле databaseURL — ЕДИНСТВЕННОЕ, которое
+ * использует код (REST RTDB не требует apiKey, доступ определяют правила БД,
+ * §8.2). Остальные поля Firebase-консоли сюда не попадают — принцип
+ * минимальных привилегий (AGENTS.md §8.4/§9).
  *
  * Запуск из корня проекта:  npm run config
  *
@@ -43,22 +48,19 @@ function parseEnv(text) {
 /**
  * Фолбэк: пользователь мог вставить JS-блок из Firebase-консоли
  * (const firebaseConfig = { apiKey: "...", databaseURL: "..." }).
- * Разбираем `key: "value"` и маппим на FIREBASE_* — имена полей
- * консоли совпадают с нашими.
+ * Вытаскиваем ТОЛЬКО databaseURL — остальные поля консоли кодом
+ * не используются и не нужны (§8.4, минимум привилегий).
  */
 function parseJsConfigBlock(text) {
   const out = {};
-  const re = /\b(apiKey|authDomain|databaseURL|projectId|storageBucket|messagingSenderId|appId|measurementId)\s*:\s*"([^"]*)"/g;
-  let m;
-  while ((m = re.exec(text)) !== null) {
-    out['FIREBASE_' + m[1].toUpperCase()] = m[2];
-  }
+  const m = /\bdatabaseURL\s*:\s*"([^"]*)"/.exec(text);
+  if (m) out.FIREBASE_DATABASE_URL = m[1];
   return out;
 }
 
 function main() {
   if (!fs.existsSync(ENV_PATH)) {
-    console.error('[apply-config] файл .env не найден. Создайте .env (см. .env.example в документации).');
+    console.error('[apply-config] файл .env не найден. Создайте .env (шаблон и инструкция — DEVELOPMENT.md, раздел «Настройка синхронизации из исходников»).');
     process.exit(1);
   }
   const raw = fs.readFileSync(ENV_PATH, 'utf8');
@@ -68,15 +70,12 @@ function main() {
     env = parseJsConfigBlock(raw);
   }
 
+  // В config.json — ТОЛЬКО databaseURL: код использует только его
+  // (firebase.js `isReady`, service-worker.js `configReady` по
+  // `config.databaseURL`); apiKey и пр. не нужны — REST RTDB доступ
+  // определяют правила БД. Принцип минимальных привилегий — §8.4/§9.
   const config = {
-    apiKey: env.FIREBASE_API_KEY || '',
-    projectId: env.FIREBASE_PROJECT_ID || '',
-    authDomain: env.FIREBASE_AUTH_DOMAIN || '',
-    databaseURL: env.FIREBASE_DATABASE_URL || '',
-    storageBucket: env.FIREBASE_STORAGE_BUCKET || '',
-    messagingSenderId: env.FIREBASE_MESSAGING_SENDER_ID || '',
-    appId: env.FIREBASE_APP_ID || '',
-    measurementId: env.FIREBASE_MEASUREMENT_ID || ''
+    databaseURL: env.FIREBASE_DATABASE_URL || ''
   };
 
   // Готовность к синхронизации: для Realtime Database нужен databaseURL.
