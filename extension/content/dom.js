@@ -180,7 +180,7 @@
     else localStorage.setItem(KEY_PREF, PREF_ON);
     const btn = document.querySelector('[data-atr-toggle]');
     if (btn) updateToggle(btn);
-    applyHideFilter();
+    applyHideFilter(undefined, ATR.storage.getAll());
   }
 
   /** Идемпотентная вставка тумблера в шапку списка (.panel-actions). */
@@ -228,12 +228,25 @@
    * снимается. Опциональный wid ограничивает проход одной книгой
    * (быстрый путь из ui.renderAll при клике/pull/GC).
    */
-  function applyHideFilter(wid) {
+  function applyHideFilter(wid, allMarks) {
     const on = isPrefOn();
+    if (!on) {
+      // Pref выключен: просто снимаем класс со всех строк (fast path, без чтения storage)
+      document.querySelectorAll('[data-atr-row]').forEach((row) => {
+        if (wid === undefined || row.dataset.atrRow === String(wid)) {
+          row.classList.remove('atr-marked');
+        }
+      });
+      return;
+    }
+    // Pref включён: используем переданный срез или читаем один раз
+    const marks = allMarks || ATR.storage.getAll();
     const limit = wid === undefined ? null : String(wid);
     document.querySelectorAll('[data-atr-row]').forEach((row) => {
       if (limit !== null && row.dataset.atrRow !== limit) return;
-      row.classList.toggle('atr-marked', on && ATR.storage.get(row.dataset.atrRow) !== null);
+      const rowWid = row.dataset.atrRow;
+      const mark = marks[rowWid];
+      row.classList.toggle('atr-marked', mark && mark.m !== null);
     });
   }
 
@@ -244,7 +257,7 @@
     for (const target of findTargets()) inject(target);
     injectBookPage();
     tagTileCards();
-    applyHideFilter();
+    applyHideFilter(undefined, ATR.storage.getAll());
   }
 
   // --- Debounce: наблюдатель срабатывает пачками, сканируем один раз за паузу ---
@@ -303,7 +316,7 @@
       localStorage.removeItem(KEY_PREF);
       const btn = document.querySelector('[data-atr-toggle]');
       if (btn) updateToggle(btn);
-      applyHideFilter(); // pref выключен → показываем все строки
+      applyHideFilter(undefined, {}); // pref выключен → показываем все строки (storage уже стёрт)
       const wids = e && e.detail && e.detail.wids;
       if (Array.isArray(wids)) for (const wid of wids) ATR.ui.renderAll(wid);
     });
@@ -314,11 +327,11 @@
     window.addEventListener('storage', (e) => {
       if (e.key === null || e.key === ATR.storage.KEY_V2) {
         renderExisting();
-        applyHideFilter(); // отметка могла прийти/уйти из другой вкладки
+        applyHideFilter(undefined, ATR.storage.getAll()); // отметка могла прийти/уйти из другой вкладки
       } else if (e.key === KEY_PREF) {
         const btn = document.querySelector('[data-atr-toggle]');
         if (btn) updateToggle(btn);
-        applyHideFilter();
+        applyHideFilter(undefined, ATR.storage.getAll());
       }
     });
   }

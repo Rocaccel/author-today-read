@@ -5,7 +5,7 @@
 
 _Отметки ✅/❌ прямо на страницах сайта author.today. Без регистрации. Синхронизация между устройствами по кодовой фразе._
 
-[![Brave](https://img.shields.io/badge/Brave-FF1B2D?logo=Brave&logoColor=white)](https://brave.com) [![Chrome](https://img.shields.io/badge/Chrome-4285F4?logo=Google-chrome&logoColor=white)](https://google.com/chrome) [![Edge](https://img.shields.io/badge/Edge-0078D7?logo=Microsoft-edge&logoColor=white)](https://microsoft.com/edge) [![Version 0.2.8](https://img.shields.io/badge/version-0.2.8-green.svg)](https://github.com/Rocaccel/author-today-read/releases) ![Works Offline](https://img.shields.io/badge/Works-Offline-success) [![0BSD](https://img.shields.io/badge/license-0BSD-blue.svg)](LICENSE)
+[![Brave](https://img.shields.io/badge/Brave-FF1B2D?logo=Brave&logoColor=white)](https://brave.com) [![Chrome](https://img.shields.io/badge/Chrome-4285F4?logo=Google-chrome&logoColor=white)](https://google.com/chrome) [![Edge](https://img.shields.io/badge/Edge-0078D7?logo=Microsoft-edge&logoColor=white)](https://microsoft.com/edge) [![Version 0.2.9](https://img.shields.io/badge/version-0.2.9-green.svg)](https://github.com/Rocaccel/author-today-read/releases) ![Works Offline](https://img.shields.io/badge/Works-Offline-success) [![0BSD](https://img.shields.io/badge/license-0BSD-blue.svg)](LICENSE)
 
 [Установка](#установка) • [Использование](#использование) • [Синхронизация](#синхронизация-между-устройствами) • [FAQ](#часто-задаваемые-вопросы-faq) • [Разработчикам](#для-разработчиков)
 
@@ -32,7 +32,7 @@ _Отметки ✅/❌ прямо на страницах сайта author.tod
 
 ### Вариант А: запакованный файл (.crx), рекомендуется
 
-1. Скачайте последний `author-today-read-0.2.8.crx` со страницы [Releases](https://github.com/Rocaccel/author-today-read/releases).
+1. Скачайте последний `author-today-read-0.2.9.crx` со страницы [Releases](https://github.com/Rocaccel/author-today-read/releases).
 2. Откройте страницу управления расширениями: введите `chrome://extensions` в адресной строке.
 3. Включите **Режим разработчика** (переключатель в правом верхнем углу).
 4. Перетащите скачанный `.crx` прямо в окно `chrome://extensions` и подтвердите установку.
@@ -42,7 +42,7 @@ _Отметки ✅/❌ прямо на страницах сайта author.tod
 
 ### Вариант Б: готовый архив, всегда работает
 
-1. Скачайте последний `author-today-read-0.2.8.zip` со страницы [Releases](https://github.com/Rocaccel/author-today-read/releases).
+1. Скачайте последний `author-today-read-0.2.9.zip` со страницы [Releases](https://github.com/Rocaccel/author-today-read/releases).
 2. Распакуйте архив в любую удобную папку.
 3. Откройте `chrome://extensions`.
 4. Включите **Режим разработчика**.

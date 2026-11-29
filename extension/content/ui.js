@@ -110,7 +110,7 @@
     // строки этой книги (клик, pull из облака, импорт, GC — везде, где
     // нет полного scan). ATR.dom появляется позже ui.js — доступ через guard.
     if (ATR.dom && typeof ATR.dom.applyHideFilter === 'function') {
-      ATR.dom.applyHideFilter(workId);
+      ATR.dom.applyHideFilter(workId, ATR.storage.getAll());
     }
   }
 
