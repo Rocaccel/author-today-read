@@ -55,15 +55,14 @@
      * Обработчик клика — ключевой логический блок:
      *  1) глушим всплытие, чтобы не сработали обработчики строки/ссылки;
      *  2) переключаем отметку в localStorage;
-     *  3) перерисовываем все панели этой книги на странице.
-     * (Событие 'atr:changed' из storage тоже вызовет перерисовку —
-     *  renderAll здесь нужен для мгновенного отклика.)
+     *  3) перерисовка происходит через событие 'atr:changed',
+     *     которое шлёт storage.js в notify() после изменения.
      */
     function handleClick(event, mark) {
       event.preventDefault();
       event.stopPropagation();
       S().toggle(wid, mark);
-      renderAll(wid);
+      // renderAll вызывается через atr:changed -> dom.js слушатель
     }
 
     btnPlus.addEventListener('click', (e) => handleClick(e, S().MARK_READ));
