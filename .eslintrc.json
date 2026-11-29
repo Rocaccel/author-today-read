@@ -1,0 +1,60 @@
+{
+  "root": true,
+  "env": {
+    "browser": true,
+    "es2022": true,
+    "webextensions": true
+  },
+  "parserOptions": {
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+  },
+  "extends": ["eslint:recommended"],
+  "rules": {
+    "indent": ["error", 2],
+    "quotes": ["error", "single"],
+    "semi": ["error", "always"],
+    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
+    "no-console": "off",
+    "no-undef": "off"
+  },
+  "overrides": [
+    {
+      "files": ["content/*.js"],
+      "env": {
+        "browser": true,
+        "es2022": true
+      },
+      "parserOptions": {
+        "sourceType": "script"
+      },
+      "globals": {
+        "ATR": "readonly",
+        "chrome": "readonly",
+        "document": "readonly",
+        "window": "readonly",
+        "localStorage": "readonly",
+        "MutationObserver": "readonly",
+        "CustomEvent": "readonly",
+        "URL": "readonly",
+        "crypto": "readonly",
+        "console": "readonly"
+      }
+    },
+    {
+      "files": ["tests/*.js"],
+      "env": {
+        "node": true,
+        "es2022": true,
+        "jest": true
+      },
+      "globals": {
+        "JSDOM": "readonly",
+        "require": "readonly",
+        "globalThis": "readonly",
+        "process": "readonly",
+        "console": "readonly"
+      }
+    }
+  ]
+}

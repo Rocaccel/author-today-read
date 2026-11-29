@@ -1,0 +1,13 @@
+node_modules/
+dist/
+perf/
+extension/icons/
+extension/background/config.json
+.env
+.env.example
+*.pem
+*.ps1
+extension/
+scripts/
+tests/
+plans/

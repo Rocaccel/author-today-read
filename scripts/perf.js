@@ -370,7 +370,7 @@ async function measureRun(browser, url) {
     );
     const domRes = await browser.send(
       'Runtime.evaluate',
-      { expression: "JSON.stringify({panels: document.querySelectorAll('.atr-controls').length})", returnByValue: true },
+      { expression: 'JSON.stringify({panels: document.querySelectorAll(\'.atr-controls\').length})', returnByValue: true },
       sessionId
     );
 
@@ -411,15 +411,15 @@ async function measureCodeCost(browser) {
     await waitForReady(browser, sessionId);
     await sleep(1500);
     const expr =
-      `(() => {` +
+      '(() => {' +
       ` const files = ${JSON.stringify(files)};` +
-      ` const parts = {}; const t0 = performance.now();` +
-      ` for (const f of files) { const s = performance.now(); (0, eval)(f.src); parts[f.name] = +(performance.now() - s).toFixed(2); }` +
-      ` const tEval = +(performance.now() - t0).toFixed(2);` +
-      ` const s1 = performance.now(); ATR.dom.scan(); const cold = +(performance.now() - s1).toFixed(2);` +
-      ` const s2 = performance.now(); ATR.dom.scan(); const warm = +(performance.now() - s2).toFixed(2);` +
-      ` return JSON.stringify({ parts, tEval, scanCold: cold, scanWarm: warm, panels: document.querySelectorAll('.atr-controls').length });` +
-      `})()`;
+      ' const parts = {}; const t0 = performance.now();' +
+      ' for (const f of files) { const s = performance.now(); (0, eval)(f.src); parts[f.name] = +(performance.now() - s).toFixed(2); }' +
+      ' const tEval = +(performance.now() - t0).toFixed(2);' +
+      ' const s1 = performance.now(); ATR.dom.scan(); const cold = +(performance.now() - s1).toFixed(2);' +
+      ' const s2 = performance.now(); ATR.dom.scan(); const warm = +(performance.now() - s2).toFixed(2);' +
+      ' return JSON.stringify({ parts, tEval, scanCold: cold, scanWarm: warm, panels: document.querySelectorAll(\'.atr-controls\').length });' +
+      '})()';
     const res = await browser.send('Runtime.evaluate', { expression: expr, returnByValue: true }, sessionId);
     return JSON.parse(res.result.value);
   } finally {

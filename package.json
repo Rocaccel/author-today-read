@@ -7,9 +7,16 @@
     "test": "node tests/smoke.test.js",
     "config": "node scripts/apply-config.js",
     "perf": "node scripts/perf.js",
-    "release": "powershell -ExecutionPolicy Bypass -File scripts/release.ps1"
+    "release": "powershell -ExecutionPolicy Bypass -File scripts/release.ps1",
+    "lint": "eslint . --ext .js,.mjs",
+    "lint:fix": "eslint . --ext .js,.mjs --fix",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write ."
   },
   "devDependencies": {
-    "jsdom": "^24.0.0"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "jsdom": "^24.0.0",
+    "prettier": "^3.10.1"
   }
 }

@@ -3,11 +3,11 @@
 
 # Author.Today - отметки прочитанных и брошенных книг
 
-  *Отметки ✅/❌ прямо на страницах сайта author.today. Без регистрации. Синхронизация между устройствами по кодовой фразе.*
+_Отметки ✅/❌ прямо на страницах сайта author.today. Без регистрации. Синхронизация между устройствами по кодовой фразе._
 
-  [![Brave](https://img.shields.io/badge/Brave-FF1B2D?logo=Brave&logoColor=white)](https://brave.com) [![Chrome](https://img.shields.io/badge/Chrome-4285F4?logo=Google-chrome&logoColor=white)](https://google.com/chrome) [![Edge](https://img.shields.io/badge/Edge-0078D7?logo=Microsoft-edge&logoColor=white)](https://microsoft.com/edge) [![Version 0.2.8](https://img.shields.io/badge/version-0.2.8-green.svg)](https://github.com/Rocaccel/author-today-read/releases) ![Works Offline](https://img.shields.io/badge/Works-Offline-success) [![0BSD](https://img.shields.io/badge/license-0BSD-blue.svg)](LICENSE)
+[![Brave](https://img.shields.io/badge/Brave-FF1B2D?logo=Brave&logoColor=white)](https://brave.com) [![Chrome](https://img.shields.io/badge/Chrome-4285F4?logo=Google-chrome&logoColor=white)](https://google.com/chrome) [![Edge](https://img.shields.io/badge/Edge-0078D7?logo=Microsoft-edge&logoColor=white)](https://microsoft.com/edge) [![Version 0.2.8](https://img.shields.io/badge/version-0.2.8-green.svg)](https://github.com/Rocaccel/author-today-read/releases) ![Works Offline](https://img.shields.io/badge/Works-Offline-success) [![0BSD](https://img.shields.io/badge/license-0BSD-blue.svg)](LICENSE)
 
-  [Установка](#установка) • [Использование](#использование) • [Синхронизация](#синхронизация-между-устройствами) • [FAQ](#часто-задаваемые-вопросы-faq) • [Разработчикам](#для-разработчиков)
+[Установка](#установка) • [Использование](#использование) • [Синхронизация](#синхронизация-между-устройствами) • [FAQ](#часто-задаваемые-вопросы-faq) • [Разработчикам](#для-разработчиков)
 
 </div>
 
@@ -63,11 +63,11 @@
 ### Где появляются отметки
 
 | Страница                     | Вид «список (строки)» | Вид «таблица» | Вид «плитка» |
-|:---------------------------- |:---------------------:|:-------------:|:------------:|
-| Каталог, жанры, скидки…      | ✅                     | ✅             | —            |
-| Результаты поиска            | ✅                     | ✅             | —            |
-| Страница книги               | ✅                     | —             | —            |
-| Главная и остальные страницы | —                     | —             | —            |
+| :--------------------------- | :-------------------: | :-----------: | :----------: |
+| Каталог, жанры, скидки…      |          ✅           |      ✅       |      —       |
+| Результаты поиска            |          ✅           |      ✅       |      —       |
+| Страница книги               |          ✅           |       —       |      —       |
+| Главная и остальные страницы |           —           |       —       |      —       |
 
 - На странице книги панель вставляется сразу после текста названия.
 - Отметка единая: поставили в списке, она видна на странице книги и в других вкладках.
@@ -180,7 +180,7 @@
 
 **В: Нужно ли регистрироваться на сайте [author.today](https://author.today/)?**
 
-О: Нет. Расширение работает независимо от того залогинились на сайте или нет.  
+О: Нет. Расширение работает независимо от того залогинились на сайте или нет.
 
 **В: Работает ли расширение в Firefox?**
 

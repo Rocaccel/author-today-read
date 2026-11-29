@@ -1,0 +1,8 @@
+node_modules/
+dist/
+perf/
+extension/icons/
+extension/background/config.json
+.env
+.env.example
+*.pem

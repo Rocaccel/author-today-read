@@ -46,9 +46,9 @@ Chrome-расширение (Manifest V3) для сайта <https://author.toda
 
 | Текущее состояние | клик `+`                 | клик `−`                 |
 | ----------------- | ------------------------ | ------------------------ |
-| пусто (`null`)    | `✅` (`"read"`)           | `❌` (`"skip"`)           |
-| `✅` (`"read"`)    | пусто (запись удаляется) | `❌` (`"skip"`)           |
-| `❌` (`"skip"`)    | `✅` (`"read"`)           | пусто (запись удаляется) |
+| пусто (`null`)    | `✅` (`"read"`)          | `❌` (`"skip"`)          |
+| `✅` (`"read"`)   | пусто (запись удаляется) | `❌` (`"skip"`)          |
+| `❌` (`"skip"`)   | `✅` (`"read"`)          | пусто (запись удаляется) |
 
 Каждая кнопка **переключает свою** отметку и при этом **заменяет чужую**.
 Повторное нажатие на кнопку в своём состоянии снимает отметку (запись из хранилища
@@ -89,7 +89,8 @@ Chrome-расширение (Manifest V3) для сайта <https://author.toda
 ### 2.1. Вид «строки» (list)
 
 ```html
-<div class="book-row">                     <!-- ЭТО элемент списка, не контейнер -->
+<div class="book-row">
+  <!-- ЭТО элемент списка, не контейнер -->
   <div class="book-cover-wrapper">...</div>
   <div class="book-row-content">
     <div class="book-title">
@@ -116,7 +117,13 @@ Chrome-расширение (Manifest V3) для сайта <https://author.toda
 
 ```html
 <table class="books-table table table-hover">
-  <thead><tr><th>Название</th><th>Автор</th>...</tr></thead>
+  <thead>
+    <tr>
+      <th>Название</th>
+      <th>Автор</th>
+      ...
+    </tr>
+  </thead>
   <tbody>
     <tr>
       <td>
@@ -169,6 +176,10 @@ URL: `https://author.today/work/233831` — одиночная карточка 
         <h1 class="book-title" itemprop="name">Школа на краю империи</h1>
         <div class="book-authors">...</div>
         ...
+      </div>
+    </div>
+  </div>
+</div>
 ```
 
 **Точка вставки:** внутрь `<h1 class="book-title">` в **конец** — панель стоит
@@ -196,9 +207,24 @@ v0.2.5 — `.panel-actions`:
 <div class="clearfix">
   <h1 class="panel-title pull-left">Книги в жанре Фэнтези</h1>
   <div class="panel-actions pull-right">
-    <button data-bind="click: switchView.bind($data, 'list')" class="btn btn-only-icon mr-sm btn-default active"><i class="icon-list"></i></button>
-    <button data-bind="click: switchView.bind($data, 'tile')"  class="btn btn-only-icon mr-sm btn-only-brd"><i class="icon-grid"></i></button>
-    <button data-bind="click: switchView.bind($data, 'table')" class="btn btn-only-icon btn-only-brd"><i class="icon-bars"></i></button>
+    <button
+      data-bind="click: switchView.bind($data, 'list')"
+      class="btn btn-only-icon mr-sm btn-default active"
+    >
+      <i class="icon-list"></i>
+    </button>
+    <button
+      data-bind="click: switchView.bind($data, 'tile')"
+      class="btn btn-only-icon mr-sm btn-only-brd"
+    >
+      <i class="icon-grid"></i>
+    </button>
+    <button
+      data-bind="click: switchView.bind($data, 'table')"
+      class="btn btn-only-icon btn-only-brd"
+    >
+      <i class="icon-bars"></i>
+    </button>
   </div>
 </div>
 ```
@@ -210,14 +236,30 @@ pjax-ссылки в своём `.panel-actions` (внутри `.panel-heading`)
 <div class="panel-heading">
   <span>Поиск произведений</span>
   <div class="panel-actions" data-pjax="">
-    <a href="/search?category=works&q=...&view=list"  class="btn btn-only-icon btn-default mr-sm active" rel="nofollow">…</a>
-    <a href="/search?category=works&q=...&view=table" class="btn btn-only-icon btn-default mr-sm" rel="nofollow">…</a>
-    <a href="/search?category=works&q=...&view=tile"  class="btn btn-only-icon btn-default" rel="nofollow">…</a>
+    <a
+      href="/search?category=works&q=...&view=list"
+      class="btn btn-only-icon btn-default mr-sm active"
+      rel="nofollow"
+      >…</a
+    >
+    <a
+      href="/search?category=works&q=...&view=table"
+      class="btn btn-only-icon btn-default mr-sm"
+      rel="nofollow"
+      >…</a
+    >
+    <a
+      href="/search?category=works&q=...&view=tile"
+      class="btn btn-only-icon btn-default"
+      rel="nofollow"
+      >…</a
+    >
   </div>
 </div>
 ```
 
 Правила для тумблера (v0.2.5, content/dom.js):
+
 - **якорь** — `.panel-actions` (единственная точка, общая для обоих вариантов);
 - **guard** — на странице есть view-контролы:
   `[data-bind*="switchView"]` **или** `a[href*="view="]`; без них (главная,
@@ -243,7 +285,7 @@ pjax-ссылки в своём `.panel-actions` (внутри `.panel-heading`)
 {
   "659887": { "m": "read", "t": 1760160000000 },
   "463277": { "m": "skip", "t": 1760160123456 },
-  "644707": { "m": null,  "t": 1760160234567 }
+  "644707": { "m": null, "t": 1760160234567 }
 }
 ```
 
@@ -341,7 +383,7 @@ author-today-read/
 
 ### 4.1. Правила сборки/подключения
 
-- **Никакой сборки.** Content script — пять *классических* скриптов,
+- **Никакой сборки.** Content script — пять _классических_ скриптов,
   подключаются в manifest **строго в порядке**:
   `storage.js → sync.js → ui.js → dom.js → main.js`.
   Все они выполняются в одном isolated world и общаются через глобальное
@@ -374,16 +416,16 @@ author-today-read/
 
 **`content/storage.js` → `ATR.storage`** (схема v2, §3.1)
 
-| функция                | сигнатура                                         | что делает                                                                                                              |
-| ---------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `getAll()`             | `() → Object`                                     | весь объект `{wid: {m, t}}` (после миграции v1; повреждённый JSON → `{}`)                                               |
-| `get(workId)`          | `(string) → "read"\|"skip"\|null`                 | текущая отметка (томбстоун/нет записи → null)                                                                           |
-| `getStamp(workId)`     | `(string) → number`                               | epoch_ms последнего изменения, 0 если нет записи                                                                        |
-| `set(workId, mark)`    | `(string, "read"\|"skip") → void`                 | запись `{m, t: Date.now()}`                                                                                             |
-| `remove(workId)`       | `(string) → void`                                 | **томбстоун** `{m: null, t}` (не `delete`); уже томбстоун → no-op                                                       |
-| `toggle(workId, mark)` | `(string, "read"\|"skip") → "read"\|"skip"\|null` | семантика §1.1; после изменения шлёт `document` событие `'atr:changed'` с `{detail:{workId}}`                           |
-| `mergeRemote(remote)`  | `(Object) → string[]`                             | LWW-слияние облачных данных: принимает запись, если её `t` **больше** локального; возвращает список изменившихся workId |
-| `applyGc(wids)`        | `(string[]) → string[]`                           | **GC (v0.2.1):** жёсткое удаление записей БЕЗ томбстоуна (иначе цикл); список приходит ТОЛЬКО из `res.gc` background; шлёт `document` событие `'atr:gc'` `{detail:{wids}}` (слушает dom.js для перерисовки; `atr:changed` НЕ шлём — пушить после gc нечего) |
+| функция                | сигнатура                                         | что делает                                                                                                                                                                                                                                                                                                                            |
+| ---------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `getAll()`             | `() → Object`                                     | весь объект `{wid: {m, t}}` (после миграции v1; повреждённый JSON → `{}`)                                                                                                                                                                                                                                                             |
+| `get(workId)`          | `(string) → "read"\|"skip"\|null`                 | текущая отметка (томбстоун/нет записи → null)                                                                                                                                                                                                                                                                                         |
+| `getStamp(workId)`     | `(string) → number`                               | epoch_ms последнего изменения, 0 если нет записи                                                                                                                                                                                                                                                                                      |
+| `set(workId, mark)`    | `(string, "read"\|"skip") → void`                 | запись `{m, t: Date.now()}`                                                                                                                                                                                                                                                                                                           |
+| `remove(workId)`       | `(string) → void`                                 | **томбстоун** `{m: null, t}` (не `delete`); уже томбстоун → no-op                                                                                                                                                                                                                                                                     |
+| `toggle(workId, mark)` | `(string, "read"\|"skip") → "read"\|"skip"\|null` | семантика §1.1; после изменения шлёт `document` событие `'atr:changed'` с `{detail:{workId}}`                                                                                                                                                                                                                                         |
+| `mergeRemote(remote)`  | `(Object) → string[]`                             | LWW-слияние облачных данных: принимает запись, если её `t` **больше** локального; возвращает список изменившихся workId                                                                                                                                                                                                               |
+| `applyGc(wids)`        | `(string[]) → string[]`                           | **GC (v0.2.1):** жёсткое удаление записей БЕЗ томбстоуна (иначе цикл); список приходит ТОЛЬКО из `res.gc` background; шлёт `document` событие `'atr:gc'` `{detail:{wids}}` (слушает dom.js для перерисовки; `atr:changed` НЕ шлём — пушить после gc нечего)                                                                           |
 | `wipeAll()`            | `() → string[]`                                   | **Полный вайп (v0.2.6, §8.8):** жёсткое удаление `atr.v2.marks` + `atr.v1.marks` (без томбстоунов) → возвращает снятые workId → шлёт `document` событие `'atr:wipe'` `{detail:{wids}}` (слушает dom.js: снять pref `atr.ui.hideMarked`, обновить тумблер, перерисовать; **`atr:changed` НЕ шлём** — пушить нечего, фраза уже удалена) |
 
 Константы: `ATR.storage.KEY_V2 = 'atr.v2.marks'`, `KEY_V1 = 'atr.v1.marks'`,
@@ -391,14 +433,14 @@ author-today-read/
 
 **`content/sync.js` → `ATR.sync`**
 
-| функция         | что делает                                                                                                                                                                                                                                                                                                |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `isSupported()` | есть ли `chrome.runtime.sendMessage` (в тестах может отсутствовать)                                                                                                                                                                                                                                       |
-| `init()`        | подписка на `'atr:changed'` (debounce push 1.5 с), `focus` окна (pull не чаще 30 с), **`online` окна (немедленный повтор после восстановления сети, v0.2.1)** + первый `syncNow()` при загрузке страницы (**после применения отложенного импорта, затем вайпа** — цепочка `applyPendingImport → applyWipePending → syncNow`, v0.2.4/0.2.6) + слушатель `chrome.storage.onChanged`: ветка `atr.sync.pendingImport` (v0.2.4), **ветка `atr.sync.phrase` (v0.2.6): сохранение/смена фразы в options (вход, ротация) → немедленный `syncNow()`; `newValue: undefined` (выход) → ничего** и **ветка `atr.sync.wipePending` (v0.2.6): вкладка немедленно стирает свой localStorage (`applyWipePending`)** |
-| `syncNow()`     | один round-trip: шлёт `{type:'atr:sync:sync', entries: getAll()}` → принимает `res.pull` → `storage.mergeRemote()` → `ui.renderAll(wid)` (БЕЗ события `atr:changed`, чтобы не зациклить push) + `storage.applyGc(res.gc)` (v0.2.1). Одновременно только один запрос (inFlight + pending). Исходы: **ok** → сброс backoff; **skip** (нет конфига/фразы) → не ретраится; **fail** (сеть/SW) → `scheduleRetry()`; **retry-soon** (v0.2.6: SW ответил guard'ом ротации «идёт смена кодовой фразы» — storage-событие обогнало снятие флага) → `schedulePush()` (повтор ~1.5 с, НЕ backoff) |
-| `applyPendingImport()` | **Импорт из файла (v0.2.4):** читает `atr.sync.pendingImport` из `chrome.storage.local` → `storage.mergeRemote()` (LWW по `t`: более новые локальные не затираются, томбстоуны переносятся) → рендер изменившихся → удаление ключа → `syncNow()` (push). Идемпотентно (in-flight + удалённый ключ); работает и без `chrome.storage` в стабах (guard) |
-| `applyWipePending()`   | **Полный вайп (v0.2.6, §8.8):** читает `atr.sync.wipePending` из `chrome.storage.local` → `storage.wipeAll()` (стирание localStorage + событие `'atr:wipe'`) → удаление ключа → `syncNow()` (без сети: фразы уже нет → skip, но кэш `atr.sync.stats` обнуляется нулями). Идемпотентно (in-flight `wipeInFlight` + удалённый ключ); работает и без `chrome.storage` в стабах (guard) |
-| `scheduleRetry()` / `resetRetry()` | **Ретраи (v0.2.1):** backoff `5с → 15с → 1м → 5м → 15м` (потолок, дальше каждые 15 м; таблица `retryDelays`, тестовый хук `__setRetryDelays`). Один ожидающий таймер (идемпотентно); успех обнуляет. Цепочка живёт, пока открыта вкладка — данные всегда в localStorage, смерть вкладки не теряет их |
+| функция                            | что делает                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `isSupported()`                    | есть ли `chrome.runtime.sendMessage` (в тестах может отсутствовать)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `init()`                           | подписка на `'atr:changed'` (debounce push 1.5 с), `focus` окна (pull не чаще 30 с), **`online` окна (немедленный повтор после восстановления сети, v0.2.1)** + первый `syncNow()` при загрузке страницы (**после применения отложенного импорта, затем вайпа** — цепочка `applyPendingImport → applyWipePending → syncNow`, v0.2.4/0.2.6) + слушатель `chrome.storage.onChanged`: ветка `atr.sync.pendingImport` (v0.2.4), **ветка `atr.sync.phrase` (v0.2.6): сохранение/смена фразы в options (вход, ротация) → немедленный `syncNow()`; `newValue: undefined` (выход) → ничего** и **ветка `atr.sync.wipePending` (v0.2.6): вкладка немедленно стирает свой localStorage (`applyWipePending`)** |
+| `syncNow()`                        | один round-trip: шлёт `{type:'atr:sync:sync', entries: getAll()}` → принимает `res.pull` → `storage.mergeRemote()` → `ui.renderAll(wid)` (БЕЗ события `atr:changed`, чтобы не зациклить push) + `storage.applyGc(res.gc)` (v0.2.1). Одновременно только один запрос (inFlight + pending). Исходы: **ok** → сброс backoff; **skip** (нет конфига/фразы) → не ретраится; **fail** (сеть/SW) → `scheduleRetry()`; **retry-soon** (v0.2.6: SW ответил guard'ом ротации «идёт смена кодовой фразы» — storage-событие обогнало снятие флага) → `schedulePush()` (повтор ~1.5 с, НЕ backoff)                                                                                                               |
+| `applyPendingImport()`             | **Импорт из файла (v0.2.4):** читает `atr.sync.pendingImport` из `chrome.storage.local` → `storage.mergeRemote()` (LWW по `t`: более новые локальные не затираются, томбстоуны переносятся) → рендер изменившихся → удаление ключа → `syncNow()` (push). Идемпотентно (in-flight + удалённый ключ); работает и без `chrome.storage` в стабах (guard)                                                                                                                                                                                                                                                                                                                                                |
+| `applyWipePending()`               | **Полный вайп (v0.2.6, §8.8):** читает `atr.sync.wipePending` из `chrome.storage.local` → `storage.wipeAll()` (стирание localStorage + событие `'atr:wipe'`) → удаление ключа → `syncNow()` (без сети: фразы уже нет → skip, но кэш `atr.sync.stats` обнуляется нулями). Идемпотентно (in-flight `wipeInFlight` + удалённый ключ); работает и без `chrome.storage` в стабах (guard)                                                                                                                                                                                                                                                                                                                 |
+| `scheduleRetry()` / `resetRetry()` | **Ретраи (v0.2.1):** backoff `5с → 15с → 1м → 5м → 15м` (потолок, дальше каждые 15 м; таблица `retryDelays`, тестовый хук `__setRetryDelays`). Один ожидающий таймер (идемпотентно); успех обнуляет. Цепочка живёт, пока открыта вкладка — данные всегда в localStorage, смерть вкладки не теряет их                                                                                                                                                                                                                                                                                                                                                                                                |
 
 **`shared/phrase.js` (ES-модуль, options + background)**
 
@@ -415,30 +457,30 @@ author-today-read/
 
 **`background/firebase.js` (ES-модуль, реальный REST-клиент)**
 
-| функция                         | что делает                                                                                                                                                                                                                                                                                                                                                      |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `loadConfig()`                  | кэшированный `fetch(chrome.runtime.getURL('background/config.json'))` (`.ok ? json : {}`, catch → пустой конфиг) → `{config, ready}` (ready = `!!databaseURL`; файла может не быть)                                                                                                                                                                             |
-| `__setConfigForTest(config)`    | тестовый хук (npm test): подменяет кэш `configPromise` напрямую, минуя fetch config.json (прецедент — `__setRetryDelays` в content/sync.js; нужен, потому что `loadConfig` кэширует `ready:false` после [14]) |
-| `initFirebase(config)` → клиент | `isReady()` (databaseURL), `pullDocs(userId)` (GET `{db}/users/{uid}/marks.json`; пустое дерево → `null` → `[]`), `sync(userId, phrase, localEntries, deviceId)` → **`{pull, pushed, skipped, gc, devices}`**: расшифровывает облако, пушит локальное новее облака одним `PATCH`, возвращает облачное новее локального + список `gc` протухших томбстоунов (v0.2.1, §8); marks и devices читаются параллельно (`Promise.all`), список устройств при ошибке → `null` (старые правила — sync не падает, §8.9); **`{reset: true}`** при `devices[deviceId].deleted === 1` — ранний возврат ДО push/GC: `{pull:{}, pushed:0, skipped:0, gc:[], devices, reset:true}` (§8.9); `deleteDocs(userId, wids)` — PATCH с `{wid: null}` (удаление узлов); **`rotate(...)`** (v0.2.6, §8.7) → `{migrated, skipped}`: LWW-слияние → перешифровка → **один PATCH** на новый путь → **только после успеха PATCH** `DELETE users/{oldUid}/marks.json` → затем best-effort перенос `devices` (GET старого → PATCH нового → DELETE старого; сбой/403 → `console.warn`, ротация НЕ проваливается, §8.9); ошибка HTTP — исключение со свойством `status` |
-| `GC_TOMBSTONE_MS` (экспорт)     | `90 * 24 * 60 * 60 * 1000` — срок жизни томбстоунов (v0.2.1); живые отметки GC не трогает никогда                                                                                                                                                                                                                                                             |
-| `clearCloud(userId)`           | **Полный вайп (v0.2.6, §8.8):** один `DELETE {db}/users/{uid}/marks.json` — удаляет узел `marks` целиком; затем best-effort `DELETE …/devices.json` (сбой → `console.warn`, вайп не проваливается — чужие устройства просто увидят пометку позже); идемпотентен; HTTP-ошибка marks → исключение `wipe-cloud: HTTP …` — вызывающий НЕ трогает локальные данные |
-| `getDevices(userId)`           | **Список устройств (v0.2.6, §8.9):** GET `{db}/users/{uid}/devices.json` → `{deviceId: {np, createdAt, lastSeen, deleted?}}` — узлы **сырые**: `np` здесь НЕ расшифровывается (делает SW), legacy-узлы с открытым `name` возвращаются как есть; пустое дерево → `{}`; ошибка → исключение `devices-get: HTTP …` (свойство `status`) |
-| `putDevice(userId, deviceId, data)` | **PATCH по ПУТИ узла** `{db}/users/{uid}/devices/{deviceId}.json` — тело мержится в существующий узел (частичный `{lastSeen}` НЕ затирает `np/createdAt/deleted`; **`null` в теле удаляет поле** — так SW вычищает legacy `name/platform`; PATCH вложенным объектом `{id:{...}}` затёр бы узел — поэтому API работает только через `deviceUrl`) |
-| `deleteDevice(userId, deviceId)` | DELETE `{db}/users/{uid}/devices/{deviceId}.json` — удаляет узел устройства целиком (не «пометку deleted»); идемпотентен (узла нет → ok); ошибка → `devices-delete: HTTP …` |
+| функция                             | что делает                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `loadConfig()`                      | кэшированный `fetch(chrome.runtime.getURL('background/config.json'))` (`.ok ? json : {}`, catch → пустой конфиг) → `{config, ready}` (ready = `!!databaseURL`; файла может не быть)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `__setConfigForTest(config)`        | тестовый хук (npm test): подменяет кэш `configPromise` напрямую, минуя fetch config.json (прецедент — `__setRetryDelays` в content/sync.js; нужен, потому что `loadConfig` кэширует `ready:false` после [14])                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `initFirebase(config)` → клиент     | `isReady()` (databaseURL), `pullDocs(userId)` (GET `{db}/users/{uid}/marks.json`; пустое дерево → `null` → `[]`), `sync(userId, phrase, localEntries, deviceId)` → **`{pull, pushed, skipped, gc, devices}`**: расшифровывает облако, пушит локальное новее облака одним `PATCH`, возвращает облачное новее локального + список `gc` протухших томбстоунов (v0.2.1, §8); marks и devices читаются параллельно (`Promise.all`), список устройств при ошибке → `null` (старые правила — sync не падает, §8.9); **`{reset: true}`** при `devices[deviceId].deleted === 1` — ранний возврат ДО push/GC: `{pull:{}, pushed:0, skipped:0, gc:[], devices, reset:true}` (§8.9); `deleteDocs(userId, wids)` — PATCH с `{wid: null}` (удаление узлов); **`rotate(...)`** (v0.2.6, §8.7) → `{migrated, skipped}`: LWW-слияние → перешифровка → **один PATCH** на новый путь → **только после успеха PATCH** `DELETE users/{oldUid}/marks.json` → затем best-effort перенос `devices` (GET старого → PATCH нового → DELETE старого; сбой/403 → `console.warn`, ротация НЕ проваливается, §8.9); ошибка HTTP — исключение со свойством `status` |
+| `GC_TOMBSTONE_MS` (экспорт)         | `90 * 24 * 60 * 60 * 1000` — срок жизни томбстоунов (v0.2.1); живые отметки GC не трогает никогда                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `clearCloud(userId)`                | **Полный вайп (v0.2.6, §8.8):** один `DELETE {db}/users/{uid}/marks.json` — удаляет узел `marks` целиком; затем best-effort `DELETE …/devices.json` (сбой → `console.warn`, вайп не проваливается — чужие устройства просто увидят пометку позже); идемпотентен; HTTP-ошибка marks → исключение `wipe-cloud: HTTP …` — вызывающий НЕ трогает локальные данные                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `getDevices(userId)`                | **Список устройств (v0.2.6, §8.9):** GET `{db}/users/{uid}/devices.json` → `{deviceId: {np, createdAt, lastSeen, deleted?}}` — узлы **сырые**: `np` здесь НЕ расшифровывается (делает SW), legacy-узлы с открытым `name` возвращаются как есть; пустое дерево → `{}`; ошибка → исключение `devices-get: HTTP …` (свойство `status`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `putDevice(userId, deviceId, data)` | **PATCH по ПУТИ узла** `{db}/users/{uid}/devices/{deviceId}.json` — тело мержится в существующий узел (частичный `{lastSeen}` НЕ затирает `np/createdAt/deleted`; **`null` в теле удаляет поле** — так SW вычищает legacy `name/platform`; PATCH вложенным объектом `{id:{...}}` затёр бы узел — поэтому API работает только через `deviceUrl`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `deleteDevice(userId, deviceId)`    | DELETE `{db}/users/{uid}/devices/{deviceId}.json` — удаляет узел устройства целиком (не «пометку deleted»); идемпотентен (узла нет → ok); ошибка → `devices-delete: HTTP …`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
 **`background/service-worker.js` (роутер `chrome.runtime.onMessage`)**
 
-| сообщение          | вход → выход                                                                                                                                                                                                                               |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `atr:status`       | `→ {ok, configReady, hasPhrase, phrase, userId, lastSync, lastError, stats, ready}` (`phrase` — для кнопок Показать/Копировать в options, §8.5; **`stats`** — `{read, skip, total, at}`, дефолт нули, v0.2.2)                             |
-| `atr:phrase:set`   | `{phrase}` → валидация, `deriveUserId`, сохранение в `chrome.storage.local` → `{ok, userId}` / `{ok:false, error}`                                                                                                                         |
-| `atr:phrase:clear` | `→ {ok}` (удаляет фразу/userId/ошибку)                                                                                                                                                                                                     |
-| `atr:phrase:rotate` | `{phrase}` (v0.2.6) → `rotating=true` синхронно до первого await → drain незавершённых sync (новые `atr:sync:sync` в это время отклоняются guard'ом до инкремента счётчика) → проверки: конфиг (`ready`), есть текущая фраза, валидность новой, не совпадает ли с текущей → `firebase.rotate(...)` → **ТОЛЬКО после успеха** сохранение новой фразы/userId/`lastSync` в `chrome.storage.local` → `{ok, userId, migrated, skipped}` / `{ok:false, error}` (при сбое хранилище и старый путь не тронуты — повтор безопасен) |
-| `atr:sync:sync`    | `{entries}` → **сначала кэш статистики и снапшота** (v0.2.2/0.2.4: `computeStats(entries)` → `atr.sync.stats` + `entries` → `atr.sync.snapshot`, ТОЛЬКО если `sender.tab` — options со своим `entries:{}` ничего не трогает; до проверок конфига/фразы) → **регистрация устройства** (v0.2.6, §8.9): `getDeviceId()` (uuid из `atr.sync.deviceId`) + `syncDeviceActivity`: узла нет либо нет `np` либо есть legacy-поля → `putDevice` `{np: encryptJson({name, platform}), name:null, platform:null, createdAt, lastSeen}` (heal: прежнее открытое имя сохраняется, новому — дефолт из UA); иначе heartbeat не чаще 30 мин (`DEVICE_SEEN_THROTTLE_MS`): свежий → без PATCH, старый → `{lastSeen, name:null, platform:null}` — best-effort; затем **детект тихого сброса**: свой `devices[deviceId].deleted === 1` → `performRemoteReset(client, userId, deviceId, floor=1)` → `{ok:true, reset:true}` (контент повторно НЕ ретраит, §8.9); далее полный round-trip → `{ok, pull, pushed, skipped, gc}` либо `{ok:false, skip:true, reason:'config'\|'phrase'}` (не ошибка!) либо `{ok:false, error}` (сеть/правила, текст сохраняется в `atr.sync.lastError`; content ретраит с backoff, §4.2) |
-| `atr:data:wipe`     | **Полный вайп (v0.2.6, §8.8):** `opLabel='wipe'` синхронно до первого await → drain незавершённых sync (новые `atr:sync:sync` отклоняются guard'ом «идёт удаление данных») → **порядок операции:** есть конфиг? (`no-config`) → `clearCloud` при готовности и фразе (`no-phrase` — пропуск облака; сбой → `{ok:false, error}`, локальное НЕ тронуто) → удаление 8 ключей (`phrase`, `userId`, `lastSync`, `lastError`, `stats`, `snapshot`, `pendingImport`, `deviceId`) → установка `atr.sync.wipePending` → `{ok, cloudDeleted, reason}`; catch → `lastError` + `{ok:false, error}`, флаг не ставится |
-| `atr:devices:list`  | **v0.2.6, §8.9:** `→ {ok:true, devices:[{id, name, platform, createdAt, lastSeen, own, removed?}], ownId}` — `getDevices`, **name/platform расшифровываются из `np`** (битый/чужой ключ → фолбэк «Устройство без имени»; legacy-узел с открытым именем — как есть), удалённые (`deleted`) отфильтрованы (своя строка идёт с `removed:true`), `own = id === ownId`, сортировка по `lastSeen` (новые выше); свой `deleted: 1` → `{ok:false, reset:true}` (`performRemoteReset`, floor=0); ошибка → `{ok:false, error}`, при HTTP 403 — текст «…правила БД…» |
-| `atr:devices:rename` | `{deviceId, name}` → guard `busyGuard()` (тексты «идёт смена кодовой фразы»/«идёт удаление данных») → валидация: нет `deviceId`/фразы/конфига, trim + схлопывание пробелов, длина 1–40 (иначе `{ok:false, error}`); `getDevices` → устройства нет либо `deleted` → «не найдено» (без PATCH — узел не создаётся из ничего) → прежний `np` (или legacy-поля) расшифрован → `putDevice(userId, deviceId, {np: encryptJson({name: новое, platform: прежняя}), name:null, platform:null})` → `{ok:true}`; 403 → ошибка со словом «правила» |
-| `atr:devices:remove` | `{deviceId}` → guard `busyGuard()` → нет фразы/конфига → ошибка; **свой id → `{ok:false, error}` без сетевых запросов** («своё устройство удалить нельзя» — сброс выполняется только тихо через `atr:sync:sync`); чужое → `putDevice(userId, deviceId, {deleted:1})` (частичный PATCH не затирает `np/createdAt`); уже `deleted` → `{ok:true}` без PATCH (идемпотентно); 403 → ошибка с подсказкой про правила БД |
+| сообщение            | вход → выход                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `atr:status`         | `→ {ok, configReady, hasPhrase, phrase, userId, lastSync, lastError, stats, ready}` (`phrase` — для кнопок Показать/Копировать в options, §8.5; **`stats`** — `{read, skip, total, at}`, дефолт нули, v0.2.2)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `atr:phrase:set`     | `{phrase}` → валидация, `deriveUserId`, сохранение в `chrome.storage.local` → `{ok, userId}` / `{ok:false, error}`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `atr:phrase:clear`   | `→ {ok}` (удаляет фразу/userId/ошибку)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `atr:phrase:rotate`  | `{phrase}` (v0.2.6) → `rotating=true` синхронно до первого await → drain незавершённых sync (новые `atr:sync:sync` в это время отклоняются guard'ом до инкремента счётчика) → проверки: конфиг (`ready`), есть текущая фраза, валидность новой, не совпадает ли с текущей → `firebase.rotate(...)` → **ТОЛЬКО после успеха** сохранение новой фразы/userId/`lastSync` в `chrome.storage.local` → `{ok, userId, migrated, skipped}` / `{ok:false, error}` (при сбое хранилище и старый путь не тронуты — повтор безопасен)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `atr:sync:sync`      | `{entries}` → **сначала кэш статистики и снапшота** (v0.2.2/0.2.4: `computeStats(entries)` → `atr.sync.stats` + `entries` → `atr.sync.snapshot`, ТОЛЬКО если `sender.tab` — options со своим `entries:{}` ничего не трогает; до проверок конфига/фразы) → **регистрация устройства** (v0.2.6, §8.9): `getDeviceId()` (uuid из `atr.sync.deviceId`) + `syncDeviceActivity`: узла нет либо нет `np` либо есть legacy-поля → `putDevice` `{np: encryptJson({name, platform}), name:null, platform:null, createdAt, lastSeen}` (heal: прежнее открытое имя сохраняется, новому — дефолт из UA); иначе heartbeat не чаще 30 мин (`DEVICE_SEEN_THROTTLE_MS`): свежий → без PATCH, старый → `{lastSeen, name:null, platform:null}` — best-effort; затем **детект тихого сброса**: свой `devices[deviceId].deleted === 1` → `performRemoteReset(client, userId, deviceId, floor=1)` → `{ok:true, reset:true}` (контент повторно НЕ ретраит, §8.9); далее полный round-trip → `{ok, pull, pushed, skipped, gc}` либо `{ok:false, skip:true, reason:'config'\|'phrase'}` (не ошибка!) либо `{ok:false, error}` (сеть/правила, текст сохраняется в `atr.sync.lastError`; content ретраит с backoff, §4.2) |
+| `atr:data:wipe`      | **Полный вайп (v0.2.6, §8.8):** `opLabel='wipe'` синхронно до первого await → drain незавершённых sync (новые `atr:sync:sync` отклоняются guard'ом «идёт удаление данных») → **порядок операции:** есть конфиг? (`no-config`) → `clearCloud` при готовности и фразе (`no-phrase` — пропуск облака; сбой → `{ok:false, error}`, локальное НЕ тронуто) → удаление 8 ключей (`phrase`, `userId`, `lastSync`, `lastError`, `stats`, `snapshot`, `pendingImport`, `deviceId`) → установка `atr.sync.wipePending` → `{ok, cloudDeleted, reason}`; catch → `lastError` + `{ok:false, error}`, флаг не ставится                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `atr:devices:list`   | **v0.2.6, §8.9:** `→ {ok:true, devices:[{id, name, platform, createdAt, lastSeen, own, removed?}], ownId}` — `getDevices`, **name/platform расшифровываются из `np`** (битый/чужой ключ → фолбэк «Устройство без имени»; legacy-узел с открытым именем — как есть), удалённые (`deleted`) отфильтрованы (своя строка идёт с `removed:true`), `own = id === ownId`, сортировка по `lastSeen` (новые выше); свой `deleted: 1` → `{ok:false, reset:true}` (`performRemoteReset`, floor=0); ошибка → `{ok:false, error}`, при HTTP 403 — текст «…правила БД…»                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `atr:devices:rename` | `{deviceId, name}` → guard `busyGuard()` (тексты «идёт смена кодовой фразы»/«идёт удаление данных») → валидация: нет `deviceId`/фразы/конфига, trim + схлопывание пробелов, длина 1–40 (иначе `{ok:false, error}`); `getDevices` → устройства нет либо `deleted` → «не найдено» (без PATCH — узел не создаётся из ничего) → прежний `np` (или legacy-поля) расшифрован → `putDevice(userId, deviceId, {np: encryptJson({name: новое, platform: прежняя}), name:null, platform:null})` → `{ok:true}`; 403 → ошибка со словом «правила»                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `atr:devices:remove` | `{deviceId}` → guard `busyGuard()` → нет фразы/конфига → ошибка; **свой id → `{ok:false, error}` без сетевых запросов** («своё устройство удалить нельзя» — сброс выполняется только тихо через `atr:sync:sync`); чужое → `putDevice(userId, deviceId, {deleted:1})` (частичный PATCH не затирает `np/createdAt`); уже `deleted` → `{ok:true}` без PATCH (идемпотентно); 403 → ошибка с подсказкой про правила БД                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 `computeStats(entries)` — экспорт service-worker.js: `{read, skip, total, at}`;
 томбстоуны (`m:null`) и мусор не считаются, `total = read + skip`.
@@ -452,18 +494,18 @@ content-вкладку от options-страницы.
 
 **`shared/backup.js` (ES-модуль, только options; v0.2.4, §8.5)**
 
-| экспорт              | что делает                                                                                                     |
-| -------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `BACKUP_FORMAT/BACKUP_VERSION` | `'atr.marks'` / `1` — метка и версия файла                                                               |
-| `serializeMarks(entries)` | срез `{wid:{m,t}}` → строка JSON файла `{format, version, exportedAt, count, entries}` (санитизованный, томбстоуны включены) |
-| `parseBackup(text)`  | файл → `{entries, count}` либо `{error}` (человекочитаемый текст); отбраковывает чужой формат, версию >1 и записи с невалидными `m`/`t`/`wid` |
+| экспорт                        | что делает                                                                                                                                    |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BACKUP_FORMAT/BACKUP_VERSION` | `'atr.marks'` / `1` — метка и версия файла                                                                                                    |
+| `serializeMarks(entries)`      | срез `{wid:{m,t}}` → строка JSON файла `{format, version, exportedAt, count, entries}` (санитизованный, томбстоуны включены)                  |
+| `parseBackup(text)`            | файл → `{entries, count}` либо `{error}` (человекочитаемый текст); отбраковывает чужой формат, версию >1 и записи с невалидными `m`/`t`/`wid` |
 
 **`content/ui.js` → `ATR.ui`**
 
-| функция             | сигнатура                | что делает                                                                                                                    |
-| ------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| `create(workId)`    | `(string) → HTMLElement` | возвращает `<span class="atr-controls" data-atr-wid="ID">` с кнопками `[+] [span.atr-status] [−]` и навешенными обработчиками |
-| `render(root)`      | `(HTMLElement) → void`   | читает отметку и обновляет текст индикатора/классы кнопок у конкретной панели                                                 |
+| функция             | сигнатура                | что делает                                                                                                                                                                                                                                             |
+| ------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `create(workId)`    | `(string) → HTMLElement` | возвращает `<span class="atr-controls" data-atr-wid="ID">` с кнопками `[+] [span.atr-status] [−]` и навешенными обработчиками                                                                                                                          |
+| `render(root)`      | `(HTMLElement) → void`   | читает отметку и обновляет текст индикатора/классы кнопок у конкретной панели                                                                                                                                                                          |
 | `renderAll(workId)` | `(string) → void`        | обновляет все панели этого workId (на странице может быть одна, но перестраховка) **+** вызов `ATR.dom.applyHideFilter(workId)` с guard — пересчёт скрытия строки при включённом тумблере (v0.2.5; путь клика/pull/импорта/GC, где нет полного `scan`) |
 
 Поведение кнопок: `click → event.preventDefault(); event.stopPropagation(); →
@@ -472,22 +514,22 @@ ATR.storage.toggle(...) → ATR.ui.renderAll(workId)`. `stopPropagation` обя�
 
 **`content/dom.js` → `ATR.dom`**
 
-| функция                | что делает                                                                                                                                                                                               |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `isEnabledPage()`      | `true`, если `location.pathname` начинается с `/search` или `/work`                                                                                                                                      |
-| `isBookPage()`         | `true`, если `location.pathname` матчится с `/^\/work\/(\d+)$/` (одиночная страница книги, §2.5)                                                                                                         |
-| `findWorkLink(target)` | ищет внутри `target` ссылку на книгу (`/work/(\d+)`, умеет абсолютные URL); возвращает `{ link, workId }` или null                                                                                       |
-| `findTargets()`        | `NodeList` точек вставки: `.book-row .book-title` (только элементы-строки!) и `table.books-table tbody td:first-child`                                                                                   |
-| `inject(target)`       | идемпотентно: если внутри уже есть `[data-atr-wid]` — выйти; иначе создать панель (`ATR.ui.create`) и вставить **сразу после ссылки на книгу**; после вставить `ATR.ui.render`; строка (`.book-row`/`tr`) дополнительно получает атрибут `data-atr-row="wid"` — точку скрытия (v0.2.5) |
-| `injectBookPage()`     | страница книги (§2.5): `workId` из `location.pathname`; идемпотентно (проверка `[data-atr-wid]` **внутри h1**) иначе `ATR.ui.create` → `h1.append(panel)` → `ATR.ui.render`; если `h1` не найден — выйти |
-| `isPrefOn()`           | `() → boolean` — включён ли pref `atr.ui.hideMarked` в localStorage страницы (v0.2.5, §3.1) |
-| `hasViewControls()`    | `() → boolean` — на странице есть view-контролы (`.panel-actions` + KO-кнопки/pjax-ссылки, §2.6); guard для тумблера |
-| `isTileView()`         | `() → boolean` — текущий вид «плитка» (активная KO-кнопка `'tile'` либо активная ссылка `view=tile`) |
-| `injectHideToggle()`   | идемпотентная вставка `<button class="atr-hide-toggle" data-atr-toggle>` в `.panel-actions`; клик → `togglePref()` (переключение pref + мгновенный `applyHideFilter`); в tile-виде получает `hidden` |
-| `tagTileCards()`       | тегирует карточки `.bookcard` атрибутом `data-atr-row="wid"` (wid из ссылки `/work/NNN`) — без панелей, только для скрытия (v0.2.5) |
-| `applyHideFilter(wid?)`| pref включён → строки/карточки с активной отметкой получают класс `.atr-marked` (`display:none`); выключен → класс снят везде; аргумент `wid` ограничивает проход одной книгой (точечный вызов из `ui.renderAll`) |
-| `scan()`               | полный проход: `injectHideToggle()` → `findTargets()` + `inject()` **плюс** `injectBookPage()` → `tagTileCards()` → `applyHideFilter()`; главный вход |
-| `start()`              | первичный `scan()` + `MutationObserver` на `document.body` (childList, subtree) с debounce ~150 мс + слушатели `'pjax:end'`, `'pjax:success'` (document), `'atr:changed'` (document), `'atr:gc'` (document, v0.2.1 — перерисовка после GC), `storage` (window: ветка `atr.v2.marks`/`null` → `renderExisting()` + `applyHideFilter()`; ветка `atr.ui.hideMarked` → обновление тумблера + `applyHideFilter()`, v0.2.5) |
+| функция                 | что делает                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `isEnabledPage()`       | `true`, если `location.pathname` начинается с `/search` или `/work`                                                                                                                                                                                                                                                                                                                                                   |
+| `isBookPage()`          | `true`, если `location.pathname` матчится с `/^\/work\/(\d+)$/` (одиночная страница книги, §2.5)                                                                                                                                                                                                                                                                                                                      |
+| `findWorkLink(target)`  | ищет внутри `target` ссылку на книгу (`/work/(\d+)`, умеет абсолютные URL); возвращает `{ link, workId }` или null                                                                                                                                                                                                                                                                                                    |
+| `findTargets()`         | `NodeList` точек вставки: `.book-row .book-title` (только элементы-строки!) и `table.books-table tbody td:first-child`                                                                                                                                                                                                                                                                                                |
+| `inject(target)`        | идемпотентно: если внутри уже есть `[data-atr-wid]` — выйти; иначе создать панель (`ATR.ui.create`) и вставить **сразу после ссылки на книгу**; после вставить `ATR.ui.render`; строка (`.book-row`/`tr`) дополнительно получает атрибут `data-atr-row="wid"` — точку скрытия (v0.2.5)                                                                                                                                |
+| `injectBookPage()`      | страница книги (§2.5): `workId` из `location.pathname`; идемпотентно (проверка `[data-atr-wid]` **внутри h1**) иначе `ATR.ui.create` → `h1.append(panel)` → `ATR.ui.render`; если `h1` не найден — выйти                                                                                                                                                                                                              |
+| `isPrefOn()`            | `() → boolean` — включён ли pref `atr.ui.hideMarked` в localStorage страницы (v0.2.5, §3.1)                                                                                                                                                                                                                                                                                                                           |
+| `hasViewControls()`     | `() → boolean` — на странице есть view-контролы (`.panel-actions` + KO-кнопки/pjax-ссылки, §2.6); guard для тумблера                                                                                                                                                                                                                                                                                                  |
+| `isTileView()`          | `() → boolean` — текущий вид «плитка» (активная KO-кнопка `'tile'` либо активная ссылка `view=tile`)                                                                                                                                                                                                                                                                                                                  |
+| `injectHideToggle()`    | идемпотентная вставка `<button class="atr-hide-toggle" data-atr-toggle>` в `.panel-actions`; клик → `togglePref()` (переключение pref + мгновенный `applyHideFilter`); в tile-виде получает `hidden`                                                                                                                                                                                                                  |
+| `tagTileCards()`        | тегирует карточки `.bookcard` атрибутом `data-atr-row="wid"` (wid из ссылки `/work/NNN`) — без панелей, только для скрытия (v0.2.5)                                                                                                                                                                                                                                                                                   |
+| `applyHideFilter(wid?)` | pref включён → строки/карточки с активной отметкой получают класс `.atr-marked` (`display:none`); выключен → класс снят везде; аргумент `wid` ограничивает проход одной книгой (точечный вызов из `ui.renderAll`)                                                                                                                                                                                                     |
+| `scan()`                | полный проход: `injectHideToggle()` → `findTargets()` + `inject()` **плюс** `injectBookPage()` → `tagTileCards()` → `applyHideFilter()`; главный вход                                                                                                                                                                                                                                                                 |
+| `start()`               | первичный `scan()` + `MutationObserver` на `document.body` (childList, subtree) с debounce ~150 мс + слушатели `'pjax:end'`, `'pjax:success'` (document), `'atr:changed'` (document), `'atr:gc'` (document, v0.2.1 — перерисовка после GC), `storage` (window: ветка `atr.v2.marks`/`null` → `renderExisting()` + `applyHideFilter()`; ветка `atr.ui.hideMarked` → обновление тумблера + `applyHideFilter()`, v0.2.5) |
 
 Идемпотентность — ключевое: повторные `scan()` **не должны дублировать** панели
 (проверка `target.querySelector('[data-atr-wid]')`).
@@ -507,7 +549,11 @@ ATR.storage.toggle(...) → ATR.ui.renderAll(workId)`. `stopPropagation` обя�
     "128": "icons/icon-128.png"
   },
   "action": {
-    "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png" },
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    },
     "default_title": "Author.Today — отметки книг (открыть параметры)"
   },
   "permissions": ["storage"],
@@ -515,7 +561,13 @@ ATR.storage.toggle(...) → ATR.ui.renderAll(workId)`. `stopPropagation` обя�
   "content_scripts": [
     {
       "matches": ["https://author.today/*"],
-      "js": ["content/storage.js", "content/sync.js", "content/ui.js", "content/dom.js", "content/main.js"],
+      "js": [
+        "content/storage.js",
+        "content/sync.js",
+        "content/ui.js",
+        "content/dom.js",
+        "content/main.js"
+      ],
       "css": ["content/styles.css"],
       "run_at": "document_idle"
     }
@@ -550,7 +602,7 @@ ATR.storage.toggle(...) → ATR.ui.renderAll(workId)`. `stopPropagation` обя�
   достаточно веток `.dark`.
 - Эмодзи индикатора рисуем текстом (`textContent = '✅'`), не картинками.
 - **Тумблер «Скрыть отмечённые» (v0.2.5)** — `<button type="button"
-  class="atr-hide-toggle" data-atr-toggle aria-pressed>` в `.panel-actions`
+class="atr-hide-toggle" data-atr-toggle aria-pressed>` в `.panel-actions`
   шапки списка: текст-переключатель «Скрыть отмечённые» ⇄ «Показать все»,
   своё правило в `styles.css` (не зависимо от классов сайта; светлая тема —
   серый баттон, тёмная — `html.dark .atr-hide-toggle`, активное состояние
@@ -577,15 +629,15 @@ ATR.storage.toggle(...) → ATR.ui.renderAll(workId)`. `stopPropagation` обя�
    реакция открытой вкладки на сохранение/смену фразы (17г), полный
    вайп ([18], v0.2.6): no-config/no-phrase, откат при сбое DELETE,
    guard «удаление данных», 8 ключей + флаг, content-стирание (init и
-    onChanged), событие `atr:wipe`, идемпотентность, и устройства с тихим
-    сбросом ([19], v0.2.6): URL/PATCH-мерж devices, `{reset:true}` без
-    push, ранний возврат до GC, 403-деградация, регистрация + heartbeat
-    30 мин, **шифрование имён** (`np`: регистрация, heal legacy-узла без
-    потери имени, список с расшифровкой и фолбэком битого ключа, rename
-    со скрабом открытых полей, ротация — перешифровка новым ключом,
-    старый ключ не подходит), список/фильтр/ownId, rename/remove валидация
-    и отказ self-delete, перенос devices при ротации, чистка `deviceId`
-    при вайпе, content не ретраит `reset:true`.
+   onChanged), событие `atr:wipe`, идемпотентность, и устройства с тихим
+   сбросом ([19], v0.2.6): URL/PATCH-мерж devices, `{reset:true}` без
+   push, ранний возврат до GC, 403-деградация, регистрация + heartbeat
+   30 мин, **шифрование имён** (`np`: регистрация, heal legacy-узла без
+   потери имени, список с расшифровкой и фолбэком битого ключа, rename
+   со скрабом открытых полей, ротация — перешифровка новым ключом,
+   старый ключ не подходит), список/фильтр/ownId, rename/remove валидация
+   и отказ self-delete, перенос devices при ротации, чистка `deviceId`
+   при вайпе, content не ретраит `reset:true`.
    Все проверки должны быть `ok`, итог «ВСЕ ТЕСТЫ ПРОЙДЕНЫ».
 1. `chrome://extensions` → режим разработчика → «Загрузить распакованное
    расширение» → папка `extension/`. Без ошибок в manifest.
@@ -825,7 +877,7 @@ users/{userId}/devices/{deviceId} → {          // v0.2.6, §8.9 — name+platf
   - **devices (v0.2.6, §8.9):** `GET/DELETE …/users/{uid}/devices.json`,
     `GET/DELETE …/users/{uid}/devices/{deviceId}.json`, `PATCH` **по пути
     узла устройства** с телом `{np, name:null, platform:null, createdAt,
-    lastSeen}`, `{deleted:1}` и т.п. — RTDB мержит поля в существующий
+lastSeen}`, `{deleted:1}` и т.п. — RTDB мержит поля в существующий
     узел, `null` удаляет поле (так вычищаются legacy-поля открытого
     формата). При старых правилах (без `devices`) эти запросы
     получают 403: sync деградирует мягко, ротация/вайп не проваливаются.
@@ -1007,7 +1059,7 @@ users/{userId}/devices/{deviceId} → {          // v0.2.6, §8.9 — name+platf
 
 1. `rotating = true` **синхронно до первого await**; пока флаг поднят,
    `handleSync` отклоняет новые sync (`{ok:false, error:'идёт смена
-   кодовой фразы'}`) guard'ом **до инкремента** `activeSyncs` — иначе
+кодовой фразы'}`) guard'ом **до инкремента** `activeSyncs` — иначе
    параллельный push мог бы воскресить старый путь уже после DELETE.
 2. **Drain**: `waitForDrain()` ждёт завершения sync, начатых ДО ротации
    (счётчик `activeSyncs`, таймаут 10 с → отказ «повторите попытку»).
@@ -1024,17 +1076,17 @@ users/{userId}/devices/{deviceId} → {          // v0.2.6, §8.9 — name+platf
      повторного запуска; конфликт — побеждает больший `t`);
    - перешифровка всего merged новым ключом → **один атомарный PATCH**
      на новый путь;
-    - **только после успешного PATCH** — `DELETE` старого узла
-      `users/{oldUid}/marks.json` (не `users/{oldUid}` — права только на
-      `marks`, §8.2; правила БД не меняются);
-    - затем **best-effort перенос устройств** (v0.2.6, §8.9): GET
-      `users/{oldUid}/devices` → **перешифровка `np` старым ключом →
-      новым** (legacy-узел с открытым именем шифруется сразу новым
-      ключом; битый `np` → узел переносится без него с `console.warn`);
-      PATCH на новый userId (все поля, включая `deleted`, без legacy
-      `name/platform`) → DELETE старого узла; 403/сбой → `console.warn`,
-      ротация НЕ проваливается;
-    - возврат `{migrated, skipped}`.
+   - **только после успешного PATCH** — `DELETE` старого узла
+     `users/{oldUid}/marks.json` (не `users/{oldUid}` — права только на
+     `marks`, §8.2; правила БД не меняются);
+   - затем **best-effort перенос устройств** (v0.2.6, §8.9): GET
+     `users/{oldUid}/devices` → **перешифровка `np` старым ключом →
+     новым** (legacy-узел с открытым именем шифруется сразу новым
+     ключом; битый `np` → узел переносится без него с `console.warn`);
+     PATCH на новый userId (все поля, включая `deleted`, без legacy
+     `name/platform`) → DELETE старого узла; 403/сбой → `console.warn`,
+     ротация НЕ проваливается;
+   - возврат `{migrated, skipped}`.
 5. **ТОЛЬКО после успешного rotate** — сохранение новой
    фразы/userId/`lastSync` в `chrome.storage.local` и сброс `lastError`.
 6. `finally { rotating = false }`.
@@ -1087,7 +1139,7 @@ DELETE не выполнялся; DELETE не прошёл → фраза не �
 **Применение на страницах (content/sync.js `applyWipePending`):**
 
 - два входа: цепочка `init()` (`applyPendingImport → applyWipePending →
-  syncNow`) — для вкладок, открывшихся ПОСЛЕ вайпа; и ветка
+syncNow`) — для вкладок, открывшихся ПОСЛЕ вайпа; и ветка
   `chrome.storage.onChanged` по ключу — для уже открытых;
 - `storage.wipeAll()`: жёсткое удаление `atr.v2.marks` + `atr.v1.marks`
   → событие `'atr:wipe'` `{detail:{wids}}` → dom.js: снять pref
@@ -1124,8 +1176,8 @@ DELETE не выполнялся; DELETE не прошёл → фраза не �
 - ключ **`atr.sync.deviceId`** (§3.3) — uuid (`crypto.randomUUID()`),
   лениво создаётся `getDeviceId()` при первом sync или запросе списка;
 - **регистрация** — в `handleSync`, best-effort: `putDevice` `{np:
-  encryptJson({name: deviceNameFromUA(), platform}), name: null,
-  platform: null, createdAt, lastSeen}` — имя уходит ТОЛЬКО шифром
+encryptJson({name: deviceNameFromUA(), platform}), name: null,
+platform: null, createdAt, lastSeen}` — имя уходит ТОЛЬКО шифром
   (§8.9 «Шифрование имён», ниже); heartbeat `lastSeen` не чаще раза в
   30 мин (`DEVICE_SEEN_THROTTLE_MS`): свежий `lastSeen` → PATCH
   пропускается; старше → PATCH `{lastSeen, name:null, platform:null}`;
@@ -1155,7 +1207,7 @@ DELETE не выполнялся; DELETE не прошёл → фраза не �
   с открытым именем показывается как есть.
 - **`atr:devices:rename`** читает прежний `np` (или legacy-поля),
   подставляет новое имя и пишет обратно: `{np: encryptJson({name:
-  новое, platform: прежняя}), name: null, platform: null}` — старое
+новое, platform: прежняя}), name: null, platform: null}` — старое
   открытое имя вычищается, `createdAt/lastSeen/deleted` PATCH не трогает.
 - Ротация (§8.7): `np` старого пути расшифровывается старым ключом →
   зашифровывается новым; сбой одного узла не проваливает перенос.
@@ -1166,11 +1218,11 @@ DELETE не выполнялся; DELETE не прошёл → фраза не �
    список при ошибке → `null` (старые правила без `devices` → 403 → sync
    работает как раньше).
 2. Ранний возврат `{pull:{}, pushed:0, skipped:0, gc:[], devices,
-   reset:true}`, **ЕСЛИ** `devices[deviceId].deleted === 1` — **до push и
+reset:true}`, **ЕСЛИ** `devices[deviceId].deleted === 1` — **до push и
    GC** (чужие не получат наши данные). Повторная регистрация устройства
    в этом sync пропускается (узел уже помечен).
 3. `handleSync` при `result.reset` → `performRemoteReset(client, userId,
-   deviceId, floor=1)` → ответ контенту `{ok:true, reset:true}`.
+deviceId, floor=1)` → ответ контенту `{ok:true, reset:true}`.
 4. **`performRemoteReset`** (service-worker.js): guard `opLabel='wipe'`
    (другая операция уже идёт → отказ, ничего не тронуто) →
    `waitForDrain(10000, floor)` — floor=1 из handleSync, чтобы sync НЕ
@@ -1234,7 +1286,7 @@ DELETE не выполнялся; DELETE не прошёл → фраза не �
 3. CRX: из временной копии `extension/` (с тем же урезанным `config.json`)
    упаковать подписанный crx:
    `<chrome|chromium>.exe --pack-extension=<temp\author-today-read>
-   --pack-extension-key=extension.pem` → `dist/author-today-read-X.Y.Z.crx`.
+--pack-extension-key=extension.pem` → `dist/author-today-read-X.Y.Z.crx`.
    Файл `.pem` — в `.gitignore` (`*.pem`), НИКОГДА не коммитить; один ключ
    = стабильный ID расширения на всех машинах.
 4. `config.json` в git НЕ попадает (§7); в релизных ассетах (zip/crx) —
@@ -1243,6 +1295,6 @@ DELETE не выполнялся; DELETE не прошёл → фраза не �
    установка из релиза даёт «синхронизация не настроена» — ассеты обязаны
    работать «из коробки».
 5. Создание: `gh release create vX.Y.Z dist/author-today-read-X.Y.Z.zip
-   dist/author-today-read-X.Y.Z.crx --title "vX.Y.Z — …" --notes "…"`.
+dist/author-today-read-X.Y.Z.crx --title "vX.Y.Z — …" --notes "…"`.
    Перезаливка: `gh release upload vX.Y.Z <файлы> --clobber`.
 6. Лицензия проекта — 0BSD (файл `LICENSE`, ссылка в конце README).
