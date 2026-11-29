@@ -9,3 +9,4 @@ extension/background/config.json
 
 # Отчёты замера производительности (генерируются scripts/perf.js)
 perf/
+plan/

@@ -252,25 +252,7 @@ async function onLogin() {
   }
 }
 
-/** Ручная синхронизация (pull облака; контент-вкладки дошлют своё сами). */
-async function onSyncNow() {
-  const btn = $('btn-sync');
-  btn.disabled = true;
-  btn.textContent = 'Синхронизация…';
-  try {
-    const res = await send({ type: 'atr:sync:sync', entries: {} });
-    if (res && res.ok) {
-      $('sync-state').textContent =
-        `выполнено (в облако: ${res.pushed}, из облака: ${Object.keys(res.pull || {}).length})`;
-    }
-  } catch (err) {
-    console.error('[ATR options] sync:', err);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'Синхронизировать сейчас';
-    await refresh();
-  }
-}
+
 
 /** Показать/скрыть фразу текстом (маска по умолчанию). */
 function onShowPhrase() {
@@ -688,7 +670,7 @@ $('btn-generate').addEventListener('click', onGenerate);
 $('btn-login').addEventListener('click', onLogin);
 $('btn-show').addEventListener('click', onShowPhrase);
 $('btn-copy').addEventListener('click', onCopyPhrase);
-$('btn-sync').addEventListener('click', onSyncNow);
+
 $('btn-logout').addEventListener('click', onLogout);
 $('btn-rotate').addEventListener('click', () => showRotateForm(true));
 $('btn-rotate-generate').addEventListener('click', onRotateGenerate);
