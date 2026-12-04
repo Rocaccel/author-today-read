@@ -1298,3 +1298,41 @@ deviceId, floor=1)` → ответ контенту `{ok:true, reset:true}`.
 dist/author-today-read-X.Y.Z.crx --title "vX.Y.Z — …" --notes "…"`.
    Перезаливка: `gh release upload vX.Y.Z <файлы> --clobber`.
 6. Лицензия проекта — 0BSD (файл `LICENSE`, ссылка в конце README).
+
+<!-- magpie:begin · written by magpie from its Library -->
+# author-today-read
+
+Updated: 2026-10-23 · Machines: ser-big · Status: active
+
+## What it is
+
+Расширение для браузера Chrome/Edge/Brave, которое добавляет кнопки ✅/❌ рядом с названиями книг в списках, таблицах и на страницах книг. Синхронизация отметок между устройствами через Firebase Realtime Database.
+
+## Stack & entry points
+
+- repo: `C:/Users/ser/Desktop/GitHub/author-today-read`
+- key commands:
+- `npm run config` — заполняет `extension/background/config.json` из `.env`
+- `npm test` — smoke-тесты
+- `npm run release` — сборка zip/crx + GitHub-релиз
+
+## Key functions & APIs
+
+- `ATR.storage.toggle(workId, mark)` — переключает отметку книги (✅/❌/пусто)
+- `ATR.sync.push` — отправляет отметки в облако
+- `ATR.sync.pull` — загружает отметки из облака
+
+## Decisions
+
+- — Firebase Realtime Database вместо Firestore — проще REST API
+- — Шифрование имён устройств кодовой фразой — защита от утечки данных
+
+## Gotchas
+
+- — Конфликт отметок при одновременной синхронизации с нескольких устройств
+
+## Current state / next
+
+- — Работает в Chrome/Edge/Brave, тесты зеленые, релиз v0.2.7
+- — Следующий релиз: поддержка Firefox, улучшение UI
+<!-- magpie:end -->
